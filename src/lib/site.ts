@@ -1,0 +1,49 @@
+/**
+ * Endereços e contatos do site. Tudo que ainda não existe (lojas de aplicativo, portal publicado)
+ * vem de variáveis de ambiente: sem valor, o site mostra "Em breve" em vez de um link quebrado.
+ */
+const clean = (value: string | undefined) => value?.trim().replace(/\/+$/, "") || undefined;
+
+export const site = {
+  name: "Pexinxei",
+  url: clean(process.env.SITE_URL) ?? "https://pexinxei.com.br",
+  description:
+    "Compare preços de supermercado com cupons fiscais da comunidade, divida sua lista entre os mercados mais baratos e acompanhe as ofertas dos mercados da sua cidade.",
+  email: "sac@pexinxei.com.br",
+  playStoreUrl: clean(process.env.PLAY_STORE_URL),
+  appStoreUrl: clean(process.env.APP_STORE_URL),
+  marketPortalUrl: clean(process.env.MARKET_PORTAL_URL),
+  apiUrl: clean(process.env.PEXINXEI_API_URL) ?? "http://localhost:5181",
+};
+
+/**
+ * Umami (contagem de visitas sem cookies). Só liga com UMAMI_WEBSITE_ID. O script vem do Umami Cloud, salvo
+ * UMAMI_SCRIPT_URL (Umami próprio); UMAMI_HOST_URL troca o endereço que recebe os dados.
+ * No Umami Cloud o script manda os dados para gateway.umami.is.
+ */
+const umamiScript = clean(process.env.UMAMI_SCRIPT_URL) ?? "https://cloud.umami.is/script.js";
+const umamiHost = clean(process.env.UMAMI_HOST_URL);
+export const umami = {
+  websiteId: process.env.UMAMI_WEBSITE_ID?.trim() || undefined,
+  scriptUrl: umamiScript,
+  hostUrl: umamiHost,
+  /** Origens que a CSP precisa liberar: o script e quem recebe os dados. */
+  scriptOrigin: new URL(umamiScript).origin,
+  sendOrigin: umamiHost ? new URL(umamiHost).origin
+    : new URL(umamiScript).hostname === "cloud.umami.is" ? "https://gateway.umami.is" : new URL(umamiScript).origin,
+};
+
+/**
+ * Redes sociais do rodapé. Sem o endereço do perfil do Pexinxei configurado (INSTAGRAM_URL etc.), o ícone leva para a
+ * página inicial da rede, como os botões das lojas.
+ */
+export const socials = ([
+  { icon: "instagram", label: "Instagram", url: clean(process.env.INSTAGRAM_URL) ?? "https://www.instagram.com/" },
+  { icon: "facebook", label: "Facebook", url: clean(process.env.FACEBOOK_URL) ?? "https://www.facebook.com/" },
+  { icon: "tiktok", label: "TikTok", url: clean(process.env.TIKTOK_URL) ?? "https://www.tiktok.com/" },
+  { icon: "youtube", label: "YouTube", url: clean(process.env.YOUTUBE_URL) ?? "https://www.youtube.com/" },
+  { icon: "linkedin", label: "LinkedIn", url: clean(process.env.LINKEDIN_URL) ?? "https://www.linkedin.com/" },
+  { icon: "whatsapp", label: "WhatsApp", url: clean(process.env.WHATSAPP_URL) ?? "https://www.whatsapp.com/" },
+] as const);
+
+export const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;

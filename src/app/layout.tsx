@@ -1,0 +1,88 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import Script from "next/script";
+import type { ReactNode } from "react";
+import { site, socials, umami } from "@/lib/site";
+import { Icon } from "./icons";
+import { HomeLink } from "./home-link";
+import { MainNav } from "./main-nav";
+import { Reveal } from "./reveal";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: "Pexinxei | Compare preços de supermercado", template: "%s | Pexinxei" },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: site.name,
+    title: "Pexinxei | Compare preços de supermercado",
+    description: site.description,
+    images: [{ url: "/logo.png", width: 1080, height: 1080, alt: "Pexinxei" }],
+  },
+  twitter: { card: "summary" },
+};
+
+export const viewport: Viewport = { themeColor: "#FF1D45" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="pt-BR">
+      <body>
+        <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+        <header className="site-header">
+          <div className="wrap header-row">
+            <HomeLink className="brand" aria-label="Pexinxei, página inicial">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="" width={40} height={40} />
+              <span>Pexinxei</span>
+            </HomeLink>
+            <MainNav />
+          </div>
+        </header>
+        <main id="conteudo">{children}</main>
+        <footer className="site-footer">
+          <div className="wrap footer-grid">
+            <div>
+              <p><HomeLink className="footer-brand" aria-label="Pexinxei, voltar ao topo da página inicial">Pexinxei</HomeLink></p>
+              <p>Comparação de preços de supermercado feita pela comunidade.</p>
+            </div>
+            <nav aria-label="Rodapé">
+              <p className="footer-title">Pexinxei</p>
+              <Link href="/#como-funciona">Como funciona</Link>
+              <Link href="/mercados">Para mercados</Link>
+              {site.marketPortalUrl && <a href={site.marketPortalUrl}>Portal do Mercado</a>}
+            </nav>
+            <nav aria-label="Documentos">
+              <p className="footer-title">Documentos</p>
+              <Link href="/termos">Termos de Uso</Link>
+              <Link href="/privacidade">Política de Privacidade</Link>
+            </nav>
+            <div>
+              <p className="footer-title">Fale com a gente</p>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <ul className="socials" aria-label="Redes sociais">
+                {socials.map((social) => (
+                  <li key={social.label}>
+                    <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`Pexinxei no ${social.label}`} title={social.label}>
+                      <Icon name={social.icon} size={19} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="wrap footer-note">© {new Date().getFullYear()} Pexinxei</p>
+        </footer>
+        <Reveal />
+        {umami.websiteId && (
+          // Contagem de visitas sem cookies (ver Política de Privacidade, seção 5).
+          <Script src={umami.scriptUrl} strategy="afterInteractive" data-website-id={umami.websiteId}
+            data-host-url={umami.hostUrl} data-do-not-track="true" />
+        )}
+      </body>
+    </html>
+  );
+}
