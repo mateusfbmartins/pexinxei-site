@@ -10,6 +10,7 @@ export type LegalDocuments = { version: string; effectiveDate: string; documents
  * e a página mostra o aviso para pedir uma cópia pelo SAC até a próxima revalidação.
  */
 export async function getLegalDocument(id: "termos" | "privacidade") {
+  if (!site.apiUrl) return null;
   try {
     const response = await fetch(`${site.apiUrl}/api/v1/legal`, { next: { revalidate: 3600 } });
     if (!response.ok) throw new Error(`API respondeu ${response.status}`);

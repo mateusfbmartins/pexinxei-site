@@ -21,11 +21,11 @@ function throttled(ip: string) {
 }
 
 /**
- * IP de quem enviou. O primeiro item do X-Forwarded-For vem do navegador e pode ser inventado; o último foi
- * escrito pelo proxy da hospedagem, que fica na frente do site. X-Real-IP (Vercel, nginx) tem prioridade.
+ * IP de quem enviou. Na Cloudflare vale o CF-Connecting-IP, que ela mesma escreve. Fora dela: X-Real-IP
+ * (nginx) ou o último item do X-Forwarded-For; o primeiro vem do navegador e pode ser inventado.
  */
 function clientIp(list: Headers) {
-  const real = list.get("x-real-ip")?.trim();
+  const real = (list.get("cf-connecting-ip") ?? list.get("x-real-ip"))?.trim();
   if (real) return real;
   const forwarded = list.get("x-forwarded-for")?.split(",").map((x) => x.trim()).filter(Boolean);
   return forwarded?.at(-1) || "local";
@@ -57,7 +57,7 @@ export async function sendMarketContact(_: ContactState, data: FormData): Promis
   if (throttled(ip)) return { ok: false, message: "Muitos envios seguidos. Tente de novo em alguns minutos." };
 
   const key = process.env.SITE_CONTACT_KEY;
-  if (!key) return { ok: false, message: `O formulário está fora do ar. Escreva para ${site.email}.` };
+  if (!key || !site.apiUrl) return { ok: false, message: `O formulário está fora do ar. Escreva para ${site.email}.` };
 
   try {
     const response = await fetch(`${site.apiUrl}/api/v1/site/market-contacts`, {

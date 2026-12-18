@@ -13,7 +13,8 @@ export const site = {
   playStoreUrl: clean(process.env.PLAY_STORE_URL),
   appStoreUrl: clean(process.env.APP_STORE_URL),
   marketPortalUrl: clean(process.env.MARKET_PORTAL_URL),
-  apiUrl: clean(process.env.PEXINXEI_API_URL) ?? "http://localhost:5181",
+  /** API do Pexinxei. Sem valor (enquanto a API não está publicada), Termos e formulário mostram o aviso do SAC. */
+  apiUrl: clean(process.env.PEXINXEI_API_URL),
 };
 
 /**
