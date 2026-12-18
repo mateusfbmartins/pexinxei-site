@@ -3,18 +3,23 @@
  * vem de variáveis de ambiente: sem valor, o site mostra "Em breve" em vez de um link quebrado.
  */
 const clean = (value: string | undefined) => value?.trim().replace(/\/+$/, "") || undefined;
+/** Endereço com protocolo: "www.pexinxei.com.br" vira "https://www.pexinxei.com.br". */
+const withProtocol = (value: string | undefined) => {
+  const url = clean(value);
+  return url && !/^https?:\/\//i.test(url) ? `https://${url}` : url;
+};
 
 export const site = {
   name: "Pexinxei",
-  url: clean(process.env.SITE_URL) ?? "https://pexinxei.com.br",
+  url: withProtocol(process.env.SITE_URL) ?? "https://pexinxei.com.br",
   description:
     "Compare preços de supermercado com cupons fiscais da comunidade, divida sua lista entre os mercados mais baratos e acompanhe as ofertas dos mercados da sua cidade.",
   email: "sac@pexinxei.com.br",
-  playStoreUrl: clean(process.env.PLAY_STORE_URL),
-  appStoreUrl: clean(process.env.APP_STORE_URL),
-  marketPortalUrl: clean(process.env.MARKET_PORTAL_URL),
+  playStoreUrl: withProtocol(process.env.PLAY_STORE_URL),
+  appStoreUrl: withProtocol(process.env.APP_STORE_URL),
+  marketPortalUrl: withProtocol(process.env.MARKET_PORTAL_URL),
   /** API do Pexinxei. Sem valor (enquanto a API não está publicada), Termos e formulário mostram o aviso do SAC. */
-  apiUrl: clean(process.env.PEXINXEI_API_URL),
+  apiUrl: withProtocol(process.env.PEXINXEI_API_URL),
 };
 
 /**
@@ -22,8 +27,8 @@ export const site = {
  * UMAMI_SCRIPT_URL (Umami próprio); UMAMI_HOST_URL troca o endereço que recebe os dados.
  * No Umami Cloud o script manda os dados para gateway.umami.is.
  */
-const umamiScript = clean(process.env.UMAMI_SCRIPT_URL) ?? "https://cloud.umami.is/script.js";
-const umamiHost = clean(process.env.UMAMI_HOST_URL);
+const umamiScript = withProtocol(process.env.UMAMI_SCRIPT_URL) ?? "https://cloud.umami.is/script.js";
+const umamiHost = withProtocol(process.env.UMAMI_HOST_URL);
 export const umami = {
   websiteId: process.env.UMAMI_WEBSITE_ID?.trim() || undefined,
   scriptUrl: umamiScript,
@@ -39,12 +44,12 @@ export const umami = {
  * página inicial da rede, como os botões das lojas.
  */
 export const socials = ([
-  { icon: "instagram", label: "Instagram", url: clean(process.env.INSTAGRAM_URL) ?? "https://www.instagram.com/" },
-  { icon: "facebook", label: "Facebook", url: clean(process.env.FACEBOOK_URL) ?? "https://www.facebook.com/" },
-  { icon: "tiktok", label: "TikTok", url: clean(process.env.TIKTOK_URL) ?? "https://www.tiktok.com/" },
-  { icon: "youtube", label: "YouTube", url: clean(process.env.YOUTUBE_URL) ?? "https://www.youtube.com/" },
-  { icon: "linkedin", label: "LinkedIn", url: clean(process.env.LINKEDIN_URL) ?? "https://www.linkedin.com/" },
-  { icon: "whatsapp", label: "WhatsApp", url: clean(process.env.WHATSAPP_URL) ?? "https://www.whatsapp.com/" },
+  { icon: "instagram", label: "Instagram", url: withProtocol(process.env.INSTAGRAM_URL) ?? "https://www.instagram.com/" },
+  { icon: "facebook", label: "Facebook", url: withProtocol(process.env.FACEBOOK_URL) ?? "https://www.facebook.com/" },
+  { icon: "tiktok", label: "TikTok", url: withProtocol(process.env.TIKTOK_URL) ?? "https://www.tiktok.com/" },
+  { icon: "youtube", label: "YouTube", url: withProtocol(process.env.YOUTUBE_URL) ?? "https://www.youtube.com/" },
+  { icon: "linkedin", label: "LinkedIn", url: withProtocol(process.env.LINKEDIN_URL) ?? "https://www.linkedin.com/" },
+  { icon: "whatsapp", label: "WhatsApp", url: withProtocol(process.env.WHATSAPP_URL) ?? "https://www.whatsapp.com/" },
 ] as const);
 
 export const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
