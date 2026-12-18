@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import { umami } from "./src/lib/site";
 
 const dev = process.env.NODE_ENV !== "production";
+// Um ID do Umami digitado errado não dá erro nenhum: o Umami só recusa as visitas (400). Melhor parar o build.
+if (umami.websiteId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(umami.websiteId)) {
+  throw new Error(`UMAMI_WEBSITE_ID inválido ("${umami.websiteId}"): copie o Website ID completo do painel do Umami.`);
+}
 // Com o Umami ligado, a CSP libera o script dele e o endereço que recebe as visitas.
 const analyticsScript = umami.websiteId ? ` ${umami.scriptOrigin}` : "";
 const analyticsSend = umami.websiteId ? ` ${umami.sendOrigin}` : "";
