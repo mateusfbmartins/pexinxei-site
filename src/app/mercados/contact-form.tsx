@@ -15,6 +15,9 @@ const plans = [
   { value: "premium", label: "Premium" },
 ];
 
+/** Mesmo limite da API (MarketContactService). */
+const MESSAGE_MAX = 1000;
+
 /** (19) 99999-0000 enquanto digita. */
 function maskPhone(value: string) {
   const d = value.replace(/\D/g, "").slice(0, 11);
@@ -29,6 +32,7 @@ export function ContactForm() {
   const requested = params.get("plano") ?? "";
   const [state, action, pending] = useActionState<ContactState, FormData>(sendMarketContact, null);
   const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
 
   // Conta o envio no Umami (sem dados do formulário), quando ele está ligado.
   useEffect(() => {
@@ -75,7 +79,10 @@ export function ContactForm() {
           </select>
         </label>
       </div>
-      <label>Mensagem <small>(opcional)</small><textarea name="message" rows={3} maxLength={1000} /></label>
+      <label>Mensagem <small>(opcional)</small>
+        <textarea name="message" rows={3} maxLength={MESSAGE_MAX} value={message} onChange={(e) => setMessage(e.target.value)} />
+        <small className="char-count" aria-hidden="true">{message.length}/{MESSAGE_MAX}</small>
+      </label>
       {/* Armadilha para robôs: fica fora da tela e de leitores de tela. */}
       <label className="trap" aria-hidden="true">Site<input name="website" tabIndex={-1} autoComplete="off" /></label>
       {state && !state.ok && <p className="form-error" role="alert">{state.message}</p>}

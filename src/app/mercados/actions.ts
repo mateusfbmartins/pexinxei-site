@@ -31,7 +31,9 @@ function clientIp(list: Headers) {
   return forwarded?.at(-1) || "local";
 }
 
-const field = (data: FormData, name: string, max: number) => String(data.get(name) ?? "").trim().slice(0, max);
+/** O navegador envia cada quebra de linha como dois caracteres; volta para um, como o contador do formulário conta. */
+const field = (data: FormData, name: string, max: number) =>
+  String(data.get(name) ?? "").replace(/\r\n/g, "\n").trim().slice(0, max);
 
 /** Formulário "Para mercados": confere os campos e manda o pedido à API com a chave do site. */
 export async function sendMarketContact(_: ContactState, data: FormData): Promise<ContactState> {

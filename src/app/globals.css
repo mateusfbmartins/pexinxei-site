@@ -318,7 +318,9 @@ a.store:hover { transform: translateY(-2px); }
 .contact-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
 .contact-form small { color: var(--gray-50); font-weight: 400; }
 .contact-form input, .contact-form select, .contact-form textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--gray-10); border-radius: 10px; background: #fff; font: inherit; font-weight: 400; transition: border-color .15s, box-shadow .15s; }
-.contact-form textarea { resize: vertical; }
+/* Dá para esticar até 240px; texto maior rola dentro do campo. */
+.contact-form textarea { display: block; min-height: 96px; max-height: 240px; resize: vertical; }
+.char-count { justify-self: end; font-size: 12px; font-variant-numeric: tabular-nums; }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
 .contact-form input:user-invalid { border-color: var(--red-70); }
 .form-row { display: flex; gap: 12px; }
