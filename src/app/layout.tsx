@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import type { ReactNode } from "react";
-import { site, socials, umami } from "@/lib/site";
+import { company, site, socials, umami } from "@/lib/site";
 import { Icon } from "./icons";
 import { HomeLink } from "./home-link";
 import { MainNav } from "./main-nav";
@@ -59,6 +59,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <p className="footer-title">Documentos</p>
               <Link href="/termos">Termos de Uso</Link>
               <Link href="/privacidade">Política de Privacidade</Link>
+              <Link href="/transparencia">Como funcionam os preços e a nota</Link>
+              <Link href="/denunciar">Denunciar conteúdo</Link>
             </nav>
             <div>
               <p className="footer-title">Fale com a gente</p>
@@ -74,7 +76,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </ul>
             </div>
           </div>
-          <p className="wrap footer-note">© {new Date().getFullYear()} Pexinxei</p>
+          <p className="wrap footer-note">
+            © {new Date().getFullYear()} Pexinxei
+            {company.name && <>. {[company.name, company.cnpj && `CNPJ ${company.cnpj}`, company.address].filter(Boolean).join(", ")}</>}
+          </p>
         </footer>
         <Reveal />
         {umami.websiteId && (

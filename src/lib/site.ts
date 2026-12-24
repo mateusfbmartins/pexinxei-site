@@ -23,6 +23,16 @@ export const site = {
 };
 
 /**
+ * Empresa responsável, no rodapé. Só aparece com COMPANY_NAME: use os mesmos dados de Legal__CompanyName, Legal__Cnpj e
+ * Legal__Address da API, que preenchem os Termos e a Política.
+ */
+export const company = {
+  name: process.env.COMPANY_NAME?.trim() || undefined,
+  cnpj: process.env.COMPANY_CNPJ?.trim() || undefined,
+  address: process.env.COMPANY_ADDRESS?.trim() || undefined,
+};
+
+/**
  * Umami (contagem de visitas sem cookies). Só liga com UMAMI_WEBSITE_ID. O script vem do Umami Cloud, salvo
  * UMAMI_SCRIPT_URL (Umami próprio); UMAMI_HOST_URL troca o endereço que recebe os dados.
  * No Umami Cloud o script manda os dados para gateway.umami.is.
