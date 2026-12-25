@@ -63,7 +63,7 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-text">
             <p className="eyebrow">Comparador de preços de supermercado</p>
-            <h1>Achou mais barato? <span>Pexinxei!</span></h1>
+            <h1>Achou mais barato? <span className="brand-name">Pexinxei!</span></h1>
             <p className="lead">
               Compare os preços dos mercados da sua cidade com as notas fiscais da comunidade, divida a lista
               entre os mais baratos e saia de casa sabendo quanto vai economizar.
@@ -149,7 +149,7 @@ export default function Home() {
         <div className="wrap download-box">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.png" alt="" width={88} height={88} />
-          <h2>Baixe o Pexinxei</h2>
+          <h2>Baixe o <span className="brand-name">Pexinxei</span></h2>
           <p>Comece como visitante, sem cadastro, e veja quanto dá para economizar na próxima compra.</p>
           <StoreButtons dark place="rodape" />
         </div>

@@ -4,6 +4,13 @@
   font-display: swap;
 }
 
+/* Nome Pexinxei. Alfabeto desenhado a pincel por Matheus Rodrigues, 2026. */
+@font-face {
+  font-family: "Cartaz Casual";
+  src: url("/fonts/CartazCasual-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   /* Paleta Pexinxei (a mesma dos portais) */
@@ -14,6 +21,7 @@
   --soft-bg: #f6f6f4;
   --radius: 18px;
   --display: "Knewave", "Segoe UI", system-ui, sans-serif;
+  --logo: "Cartaz Casual", "Segoe UI", system-ui, sans-serif;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   color: var(--gray-90);
   background: #fff;
@@ -36,7 +44,7 @@ img { display: block; }
 /* Cabeçalho */
 .site-header { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .header-row { display: flex; align-items: center; gap: 20px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 26px; color: var(--red); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--logo); font-size: 26px; color: var(--red); }
 .brand img { border-radius: 10px; }
 .site-header nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .site-header nav a { padding: 8px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -49,6 +57,8 @@ img { display: block; }
 /* Textos comuns */
 .eyebrow { margin-bottom: 10px; color: var(--red-60); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; }
+/* O nome dentro de um título com a fonte de destaque. */
+.brand-name { font-family: var(--logo); font-weight: 400; white-space: nowrap; }
 h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.01em; }
 h3 { font-size: 19px; line-height: 1.3; }
 .lead { margin-top: 18px; font-size: clamp(17px, 1.6vw, 20px); color: #3d3d3d; }
@@ -261,7 +271,7 @@ a.store:hover { transform: translateY(-2px); }
 .footer-grid nav, .footer-grid > div { display: grid; align-content: start; gap: 8px; }
 .footer-grid a { color: var(--gray-10); text-decoration: none; }
 .footer-grid a:hover { color: var(--yellow); }
-.footer-grid a.footer-brand, .footer-brand { font-family: var(--display); font-size: 30px; color: var(--red); text-decoration: none; }
+.footer-grid a.footer-brand, .footer-brand { font-family: var(--logo); font-size: 30px; color: var(--red); text-decoration: none; }
 .footer-title { color: #fff; font-weight: 700; }
 .footer-note { margin-top: 48px; padding-block: 20px; border-top: 1px solid var(--gray-80); color: var(--gray-30); font-size: 13px; }
 
