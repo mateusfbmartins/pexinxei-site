@@ -9,5 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/privacidade`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/transparencia`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/denunciar`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${site.url}/excluir-conta`, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

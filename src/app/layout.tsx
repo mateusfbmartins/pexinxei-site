@@ -61,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/privacidade">Política de Privacidade</Link>
               <Link href="/transparencia">Como funcionam os preços e a nota</Link>
               <Link href="/denunciar">Denunciar conteúdo</Link>
+              <Link href="/excluir-conta">Excluir conta</Link>
             </nav>
             <div>
               <p className="footer-title">Fale com a gente</p>
