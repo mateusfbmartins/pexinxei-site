@@ -6,26 +6,37 @@ const icons = {
   apple: "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701",
 };
 
-/** Sem o endereço do app (PLAY_STORE_URL / APP_STORE_URL), o botão leva para a página inicial da loja. */
+/**
+ * Sem PLAY_STORE_URL, o botão leva para a página inicial da loja. Sem APP_STORE_URL (ainda não há app para iPhone), o
+ * botão vira o aviso "Em breve na App Store", sem link.
+ */
 const stores = [
   { label: "Google Play", note: "Disponível no", icon: icons.play, url: site.playStoreUrl ?? "https://play.google.com/store/apps" },
-  { label: "App Store", note: "Baixar na", icon: icons.apple, url: site.appStoreUrl ?? "https://www.apple.com/br/app-store/" },
+  { label: "App Store", note: site.appStoreUrl ? "Baixar na" : "Em breve na", icon: icons.apple, url: site.appStoreUrl },
 ];
 
 /** `place` vai junto no evento "baixar-app" do Umami, para saber qual botão foi tocado. */
 export function StoreButtons({ dark = false, place }: { dark?: boolean; place: string }) {
   return (
     <div className={`stores${dark ? " stores-dark" : ""}`}>
-      {stores.map((store) => (
-        <a key={store.label} className="store" href={store.url} target="_blank" rel="noopener noreferrer"
-          data-umami-event="baixar-app" data-umami-event-loja={store.label} data-umami-event-local={place}>
-          <svg className="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={store.icon} fill="currentColor" /></svg>
-          <span>
-            <small>{store.note}</small>
-            <strong>{store.label}</strong>
-          </span>
-        </a>
-      ))}
+      {stores.map((store) => {
+        const content = (
+          <>
+            <svg className="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={store.icon} fill="currentColor" /></svg>
+            <span>
+              <small>{store.note}</small>
+              <strong>{store.label}</strong>
+            </span>
+          </>
+        );
+        if (!store.url) return <div key={store.label} className="store">{content}</div>;
+        return (
+          <a key={store.label} className="store" href={store.url} target="_blank" rel="noopener noreferrer"
+            data-umami-event="baixar-app" data-umami-event-loja={store.label} data-umami-event-local={place}>
+            {content}
+          </a>
+        );
+      })}
     </div>
   );
 }
