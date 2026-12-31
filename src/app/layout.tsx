@@ -3,6 +3,7 @@ import Link from "next/link";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import { company, site, socials, umami, whatsappUrl } from "@/lib/site";
+import { CurrentYear } from "./current-year";
 import { Icon } from "./icons";
 import { HomeLink } from "./home-link";
 import { MainNav } from "./main-nav";
@@ -91,7 +92,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
           <p className="wrap footer-note">
-            © {new Date().getFullYear()} Pexinxei
+            © <CurrentYear builtYear={new Date().getFullYear()} /> Pexinxei
             {company.name && <>. {[company.name, company.cnpj && `CNPJ ${company.cnpj}`, company.address].filter(Boolean).join(", ")}</>}
           </p>
         </footer>
