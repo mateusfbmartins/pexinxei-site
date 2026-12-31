@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import type { ReactNode } from "react";
-import { company, site, socials, umami } from "@/lib/site";
+import { company, site, socials, umami, whatsappUrl } from "@/lib/site";
 import { Icon } from "./icons";
 import { HomeLink } from "./home-link";
 import { MainNav } from "./main-nav";
@@ -78,6 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <div>
               <p className="footer-title">Fale com a gente</p>
               <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsapp}</a>
               <ul className="socials" aria-label="Redes sociais">
                 {socials.map((social) => (
                   <li key={social.label}>

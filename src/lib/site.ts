@@ -15,6 +15,8 @@ export const site = {
   description:
     "Compare preços de supermercado com cupons fiscais da comunidade, divida sua lista entre os mercados mais baratos e acompanhe as ofertas dos mercados da sua cidade.",
   email: "sac@pexinxei.com.br",
+  /** WhatsApp do atendimento: o número como aparece no rodapé. O link é montado a partir dele. */
+  whatsapp: "+55 19 99428-5534",
   /** Denúncias de conteúdo: os mesmos endereços dos Termos e da Política (LegalDocuments.ReportEmails, na API). */
   reportEmail: "denuncia@pexinxei.com.br",
   reportEmailEnglish: "complaint@pexinxei.com.br",
@@ -52,17 +54,20 @@ export const umami = {
     : new URL(umamiScript).hostname === "cloud.umami.is" ? "https://gateway.umami.is" : new URL(umamiScript).origin,
 };
 
+/** Conversa no WhatsApp com o número do atendimento. */
+export const whatsappUrl = withProtocol(process.env.WHATSAPP_URL) ?? `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
+
 /**
- * Redes sociais do rodapé. Sem o endereço do perfil do Pexinxei configurado (INSTAGRAM_URL etc.), o ícone leva para a
- * página inicial da rede, como os botões das lojas.
+ * Redes sociais do rodapé. Nas redes sem perfil do Pexinxei configurado (FACEBOOK_URL etc.), o ícone leva para a página
+ * inicial da rede, como os botões das lojas.
  */
 export const socials = ([
-  { icon: "instagram", label: "Instagram", url: withProtocol(process.env.INSTAGRAM_URL) ?? "https://www.instagram.com/" },
+  { icon: "instagram", label: "Instagram", url: withProtocol(process.env.INSTAGRAM_URL) ?? "https://www.instagram.com/pexinxei.com.br/" },
   { icon: "facebook", label: "Facebook", url: withProtocol(process.env.FACEBOOK_URL) ?? "https://www.facebook.com/" },
   { icon: "tiktok", label: "TikTok", url: withProtocol(process.env.TIKTOK_URL) ?? "https://www.tiktok.com/" },
   { icon: "youtube", label: "YouTube", url: withProtocol(process.env.YOUTUBE_URL) ?? "https://www.youtube.com/" },
   { icon: "linkedin", label: "LinkedIn", url: withProtocol(process.env.LINKEDIN_URL) ?? "https://www.linkedin.com/" },
-  { icon: "whatsapp", label: "WhatsApp", url: withProtocol(process.env.WHATSAPP_URL) ?? "https://www.whatsapp.com/" },
+  { icon: "whatsapp", label: "WhatsApp", url: whatsappUrl },
 ] as const);
 
 export const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
