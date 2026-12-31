@@ -17,7 +17,7 @@ const body = [
   "",
   "Se puder, anexe uma captura da tela.",
 ].join("\r\n");
-const link = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const link = `mailto:${site.reportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 /** Canal aberto de notificação (Decreto nº 12.975/2026). As regras estão nos Termos, em "Conteúdo ilícito". */
 export default function ReportPage() {
@@ -30,7 +30,10 @@ export default function ReportPage() {
         sem autorização, em ofertas, stories, fotos ou destaques patrocinados.
       </p>
       <p><a className="button" href={link}>Denunciar por e-mail</a></p>
-      <p>Se o botão não abrir o seu e-mail, escreva para {site.email} com o assunto &quot;{subject}&quot;.</p>
+      <p>
+        Se o botão não abrir o seu e-mail, escreva para {site.reportEmail} ou {site.reportEmailEnglish} com o assunto
+        &quot;{subject}&quot;.
+      </p>
 
       <h2>O que informar</h2>
       <ul>

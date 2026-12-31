@@ -15,6 +15,9 @@ export const site = {
   description:
     "Compare preços de supermercado com cupons fiscais da comunidade, divida sua lista entre os mercados mais baratos e acompanhe as ofertas dos mercados da sua cidade.",
   email: "sac@pexinxei.com.br",
+  /** Denúncias de conteúdo: os mesmos endereços dos Termos e da Política (LegalDocuments.ReportEmails, na API). */
+  reportEmail: "denuncia@pexinxei.com.br",
+  reportEmailEnglish: "complaint@pexinxei.com.br",
   playStoreUrl: withProtocol(process.env.PLAY_STORE_URL),
   appStoreUrl: withProtocol(process.env.APP_STORE_URL),
   marketPortalUrl: withProtocol(process.env.MARKET_PORTAL_URL),
