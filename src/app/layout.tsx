@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: { default: "Pexinxei | Compare preços de supermercado", template: "%s | Pexinxei" },
   description: site.description,
   applicationName: site.name,
+  // Cada página aponta para o próprio endereço em https, mesmo quando é aberta por http.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -25,12 +27,22 @@ export const metadata: Metadata = {
   twitter: { card: "summary" },
 };
 
+/** Nome do site nos resultados do Google (https://developers.google.com/search/docs/appearance/site-names). */
+const websiteJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  alternateName: new URL(site.url).hostname,
+  url: `${site.url}/`,
+}).replace(/</g, "\\u003c");
+
 export const viewport: Viewport = { themeColor: "#FF1D45" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: websiteJsonLd }} />
         <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <header className="site-header">
           <div className="wrap header-row">
