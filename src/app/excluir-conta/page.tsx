@@ -32,14 +32,14 @@ export default function DeleteAccountPage() {
       <h2>Pelo aplicativo, na hora</h2>
       <ol>
         <li>Abra o Pexinxei e entre em Perfil.</li>
-        <li>Toque em Excluir minha conta.</li>
+        <li>Toque em Termos e privacidade e depois em Excluir minha conta.</li>
         <li>Confirme com a sua senha ou com a conta Google.</li>
       </ol>
-      <p>Quem usa o aplicativo como visitante também pode excluir os dados em Perfil.</p>
+      <p>Quem usa o aplicativo como visitante também pode excluir os dados, pelo mesmo caminho.</p>
 
       <h2>O que é apagado</h2>
       <p>
-        A conta, as listas, as comparações de carrinho, os favoritos, os mercados seguidos, os clubes de desconto marcados, os
+        A conta, as listas, as comparações de carrinho, os favoritos, os alertas de preço, os mercados seguidos, os clubes de desconto marcados, os
         stories vistos, as avaliações de mercados, os cupons e o registro do aceite dos termos. Não dá para desfazer.
       </p>
 
